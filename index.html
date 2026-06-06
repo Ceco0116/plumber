@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowForce Plumbing — 24/7 Emergency Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #F05A1A;
+  --orange-deep: #C94310;
+  --orange-pale: #FFF3EE;
+  --steel: #2C3340;
+  --steel-mid: #3D4554;
+  --steel-light: #5A6478;
+  --off-white: #F7F4F0;
+  --warm-white: #FFFAF6;
+  --ink: #1A1C21;
+  --pipe: #8C95A6;
+  --border: #E2DDD8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Familjen Grotesk', sans-serif;
+  background: var(--warm-white);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ---- EMERGENCY BANNER ---- */
+.emergency-banner {
+  background: var(--orange);
+  color: #fff;
+  text-align: center;
+  padding: 0.65rem 2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.emergency-banner a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.5);
+  transition: border-color 0.2s;
+}
+
+.emergency-banner a:hover { border-color: #fff; }
+
+.blink {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* ---- NAV ---- */
+nav {
+  background: var(--steel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--orange);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.06em;
+  color: #fff;
+  line-height: 1;
+}
+
+.nav-logo span { color: var(--orange); }
+
+.nav-tagline {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pipe);
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--orange); }
+
+.nav-phone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.nav-phone-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pipe);
+}
+
+.nav-phone a {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  color: var(--orange);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-phone a:hover { color: #fff; }
+
+/* ---- HERO ---- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 100px);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: var(--steel);
+  padding: 6rem 5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pipe grid pattern */
+.hero-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(240,90,26,0.15);
+  border: 1px solid rgba(240,90,26,0.4);
+  color: var(--orange);
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  margin-bottom: 2rem;
+  width: fit-content;
+  animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 8vw, 7.5rem);
+  line-height: 0.92;
+  color: #fff;
+  letter-spacing: 0.03em;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.hero h1 .highlight {
+  color: var(--orange);
+  display: block;
+}
+
+.hero h1 .stroke {
+  -webkit-text-stroke: 2px rgba(255,255,255,0.25);
+  color: transparent;
+  display: block;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--pipe);
+  max-width: 380px;
+  margin-top: 2rem;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.btn-orange {
+  background: var(--orange);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+
+.btn-orange:hover { background: var(--orange-deep); transform: translateY(-2px); }
+
+.btn-ghost-light {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-ghost-light:hover { border-color: var(--orange); color: var(--orange); }
+
+.hero-trust {
+  display: flex;
+  gap: 2rem;
+  margin-top: 3.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 2rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+
+.trust-item { }
+
+.trust-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: #fff;
+  line-height: 1;
+}
+
+.trust-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pipe);
+  margin-top: 0.2rem;
+}
+
+/* Hero right — photo + orange overlay card */
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(20%) contrast(1.05);
+}
+
+.hero-right-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(44,51,64,0.3) 0%, transparent 60%);
+}
+
+.hero-callout {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 2.5rem;
+  background: var(--orange);
+  padding: 1.5rem 2rem;
+  max-width: 260px;
+}
+
+.hero-callout-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: #fff;
+  line-height: 1;
+}
+
+.hero-callout-sub {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.85);
+  margin-top: 0.3rem;
+  letter-spacing: 0.05em;
+}
+
+/* ---- SERVICES STRIP ---- */
+.services-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 2px solid var(--border);
+}
+
+.strip-item {
+  padding: 2rem 1.5rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: background 0.2s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.strip-item:last-child { border-right: none; }
+
+.strip-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.strip-item:hover { background: var(--orange-pale); }
+.strip-item:hover::after { transform: scaleX(1); }
+
+.strip-icon {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.strip-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+/* ---- MAIN SECTION ---- */
+section { padding: 6rem 5rem; }
+
+.section-kicker {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-kicker::before {
+  content: '';
+  width: 28px; height: 2px;
+  background: var(--orange);
+  display: block;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+/* ---- SERVICES DETAIL ---- */
+.services-bg { background: var(--off-white); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.svc-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.25s, transform 0.2s;
+}
+
+.svc-card:hover {
+  box-shadow: 0 8px 32px rgba(240,90,26,0.1);
+  transform: translateY(-3px);
+}
+
+.svc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--border);
+  transition: background 0.3s;
+}
+
+.svc-card:hover::before { background: var(--orange); }
+
+.svc-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+.svc-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  color: var(--steel);
+  margin-bottom: 0.6rem;
+}
+
+.svc-desc {
+  font-size: 0.88rem;
+  color: var(--steel-light);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.svc-from {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pipe);
+}
+
+.svc-from span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: var(--orange);
+  letter-spacing: 0.03em;
+}
+
+.emergency-tag {
+  display: inline-block;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ---- WHY US ---- */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 4rem;
+}
+
+.why-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.why-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 400px;
+}
+
+.why-img-label {
+  position: absolute;
+  top: 2rem; right: 2rem;
+  background: var(--orange);
+  padding: 1rem 1.5rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.why-content {
+  background: var(--steel);
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.why-content .section-title { color: #fff; }
+.why-content .section-kicker { color: var(--orange); }
+.why-content .section-kicker::before { background: var(--orange); }
+
+.perks-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.perk-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.perk-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  color: var(--orange);
+  line-height: 1;
+  min-width: 2.5rem;
+}
+
+.perk-text h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.perk-text p {
+  font-size: 0.85rem;
+  color: var(--pipe);
+  line-height: 1.6;
+}
+
+/* ---- TESTIMONIALS ---- */
+.testimonials-bg { background: var(--off-white); }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+.testi-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 2rem;
+  position: relative;
+}
+
+.testi-card::before {
+  content: '\201C';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 6rem;
+  color: var(--orange);
+  opacity: 0.15;
+  position: absolute;
+  top: -0.5rem; left: 1rem;
+  line-height: 1;
+}
+
+.testi-stars {
+  color: var(--orange);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.testi-text {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--steel-mid);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.testi-author {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.testi-location {
+  font-size: 0.72rem;
+  color: var(--pipe);
+  margin-top: 0.15rem;
+}
+
+/* ---- CONTACT/BOOKING ---- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.form-group label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--steel-light);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--border);
+  background: var(--off-white);
+  color: var(--ink);
+  font-family: 'Familjen Grotesk', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--orange); }
+
+.form-group select { appearance: none; cursor: pointer; }
+
+.form-urgent {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: #fff8f5;
+  border: 1.5px solid var(--orange);
+  cursor: pointer;
+}
+
+.form-urgent input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--orange); cursor: pointer; }
+
+.form-urgent label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--orange);
+  cursor: pointer;
+  letter-spacing: 0.03em;
+}
+
+.submit-btn {
+  padding: 1.1rem;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  font-family: 'Familjen Grotesk', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:hover { background: var(--orange-deep); transform: translateY(-1px); }
+
+#book-confirm {
+  display: none;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  background: #fff8f5;
+  border-left: 4px solid var(--orange);
+  font-size: 0.9rem;
+  color: var(--orange-deep);
+  font-weight: 500;
+}
+
+/* Contact info panel */
+.contact-info { padding-top: 0.5rem; }
+
+.info-block {
+  border: 1px solid var(--border);
+  margin-top: 2.5rem;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.info-row:last-child { border-bottom: none; }
+.info-row:hover { background: var(--off-white); }
+
+.info-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.info-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pipe);
+  margin-bottom: 0.2rem;
+}
+
+.info-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--steel);
+}
+
+.info-value a { color: var(--orange); text-decoration: none; }
+.info-value a:hover { text-decoration: underline; }
+
+.service-areas {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--steel);
+}
+
+.sa-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  color: #fff;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.sa-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sa-tag {
+  background: rgba(255,255,255,0.08);
+  color: var(--pipe);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: var(--ink);
+  color: #fff;
+  padding: 4rem 5rem 2rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+
+.footer-logo span { color: var(--orange); }
+
+.footer-about {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+  margin-top: 0.75rem;
+}
+
+.footer-cert {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.cert-badge {
+  background: rgba(240,90,26,0.15);
+  border: 1px solid rgba(240,90,26,0.3);
+  color: var(--orange);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+}
+
+.footer-heading {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 1.25rem;
+}
+
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: #fff; }
+
+.footer-bottom {
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+
+/* Pipe SVG decoration */
+.pipe-decoration {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 60px;
+  overflow: hidden;
+  opacity: 0.06;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  nav { padding: 1.25rem 2rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { height: 55vw; }
+  .hero-left { padding: 4rem 2rem 3rem; }
+  section { padding: 4rem 2rem; }
+  .services-strip { grid-template-columns: repeat(3, 1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-img-wrap { order: -1; }
+  .why-img { min-height: 260px; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BANNER -->
+<div class="emergency-banner">
+  <span class="blink"></span>
+  <span>24/7 Emergency Plumbing — We Answer Every Call</span>
+  <a href="tel:+15550198765">(555) 019-8765</a>
+  <span class="blink"></span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="nav-logo">Flow<span>Force</span></div>
+    <div class="nav-tagline">Licensed & Insured Plumbing</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-phone">
+    <div class="nav-phone-label">Call Anytime</div>
+    <a href="tel:+15550198765">(555) 019-8765</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">🔧 Available 24 / 7 / 365</div>
+    <h1>
+      <span class="stroke">No Leak</span>
+      <span class="highlight">Too Big.</span>
+      No Job Too Small.
+    </h1>
+    <p class="hero-desc">Chicago's most trusted plumbers since 2001. Licensed, insured, and on-site within the hour. We fix it right the first time — guaranteed.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-orange">Get a Free Quote</a>
+      <a href="tel:+15550198765" class="btn-ghost-light">📞 Call Now</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-num">22+</div>
+        <div class="trust-label">Years in service</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">9K+</div>
+        <div class="trust-label">Jobs completed</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">4.9★</div>
+        <div class="trust-label">Google rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img"
+      src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900&q=80"
+      alt="Plumber at work">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-callout">
+      <div class="hero-callout-title">1-Hour Response</div>
+      <div class="hero-callout-sub">Emergency crews standing by across Chicago</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK SERVICES STRIP -->
+<div class="services-strip">
+  <div class="strip-item">
+    <div class="strip-icon">🚨</div>
+    <div class="strip-label">Emergency Repair</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-icon">🚿</div>
+    <div class="strip-label">Drain Cleaning</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-icon">🔥</div>
+    <div class="strip-label">Water Heaters</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-icon">🏠</div>
+    <div class="strip-label">Remodeling</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-icon">🔍</div>
+    <div class="strip-label">Leak Detection</div>
+  </div>
+</div>
+
+<!-- SERVICES DETAIL -->
+<section id="services" class="services-bg">
+  <p class="section-kicker">What We Do</p>
+  <h2 class="section-title">Expert Plumbing<br>For Every Situation</h2>
+  <div class="services-grid">
+    <div class="svc-card">
+      <span class="emergency-tag">24/7 Emergency</span>
+      <span class="svc-icon">🚨</span>
+      <div class="svc-name">Emergency Repairs</div>
+      <p class="svc-desc">Burst pipes, severe leaks, sewage backups — we mobilize fast. Our emergency crews are dispatch-ready around the clock, every day of the year.</p>
+      <div class="svc-from">From <span>$89</span> / call-out</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🚿</span>
+      <div class="svc-name">Drain Cleaning</div>
+      <p class="svc-desc">Stubborn blockages cleared with hydro-jetting and electric snake equipment. Kitchen drains, bathroom clogs, main sewer lines — all handled.</p>
+      <div class="svc-from">From <span>$75</span> / drain</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🔥</span>
+      <div class="svc-name">Water Heaters</div>
+      <p class="svc-desc">Installation, repair, and replacement for tank and tankless water heaters. We carry all major brands and can have hot water flowing same-day.</p>
+      <div class="svc-from">From <span>$129</span></div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🔍</span>
+      <div class="svc-name">Leak Detection</div>
+      <p class="svc-desc">Non-invasive thermal imaging and acoustic detection technology locates hidden leaks without tearing up your walls or floors unnecessarily.</p>
+      <div class="svc-from">From <span>$99</span></div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🏠</span>
+      <div class="svc-name">Remodeling & Installs</div>
+      <p class="svc-desc">New bathrooms, kitchen upgrades, fixture installation, and full repipes. We work alongside your contractor or manage the whole project ourselves.</p>
+      <div class="svc-from">Free Estimate</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">💧</span>
+      <div class="svc-name">Water Filtration</div>
+      <p class="svc-desc">Whole-house filtration systems and water softeners designed, supplied, and installed. Better water for drinking, bathing, and appliance longevity.</p>
+      <div class="svc-from">From <span>$249</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" style="padding: 0;">
+  <div class="why-grid">
+    <div class="why-img-wrap">
+      <img class="why-img"
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80"
+        alt="Plumber working on pipes">
+      <div class="why-img-label">Certified & Licensed</div>
+    </div>
+    <div class="why-content">
+      <p class="section-kicker">Why FlowForce</p>
+      <h2 class="section-title">We Show Up.<br>We Fix It.<br>We Guarantee It.</h2>
+      <ul class="perks-list">
+        <li class="perk-item">
+          <div class="perk-num">01</div>
+          <div class="perk-text">
+            <h4>On-Site in 60 Minutes</h4>
+            <p>We don't make you wait. For emergencies, our dispatch team gets a licensed plumber to your door within the hour — day or night.</p>
+          </div>
+        </li>
+        <li class="perk-item">
+          <div class="perk-num">02</div>
+          <div class="perk-text">
+            <h4>Upfront, Flat-Rate Pricing</h4>
+            <p>You'll know the cost before we start. No surprise charges, no inflated labour hours. What we quote is what you pay.</p>
+          </div>
+        </li>
+        <li class="perk-item">
+          <div class="perk-num">03</div>
+          <div class="perk-text">
+            <h4>100% Satisfaction Guarantee</h4>
+            <p>If it's not fixed right, we come back and make it right — at no extra charge. That's our promise on every single job.</p>
+          </div>
+        </li>
+        <li class="perk-item">
+          <div class="perk-num">04</div>
+          <div class="perk-text">
+            <h4>Fully Licensed & Insured</h4>
+            <p>All technicians are state-licensed, background-checked, and carry full liability insurance. Your home is always protected.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="testimonials-bg">
+  <p class="section-kicker">Reviews</p>
+  <h2 class="section-title">Don't Take Our Word<br>For It</h2>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Pipe burst at 2am on a Sunday. FlowForce had someone at my door by 3:15. The plumber was calm, professional, and fixed everything in under two hours. Couldn't be more grateful."</p>
+      <div class="testi-author">— Patricia W.</div>
+      <div class="testi-location">Lincoln Park, Chicago</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Used three different plumbers before FlowForce. They found a slab leak none of the others could locate, fixed it cleanly, and the price was totally fair. These are the real professionals."</p>
+      <div class="testi-author">— Marcus T.</div>
+      <div class="testi-location">Wicker Park, Chicago</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Had our whole master bathroom re-plumbed as part of a renovation. FlowForce coordinated perfectly with our contractor, stayed on schedule, and their work passed inspection first time."</p>
+      <div class="testi-author">— Jennifer & Rob L.</div>
+      <div class="testi-location">Oak Park, IL</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <p class="section-kicker">Book a Visit</p>
+      <h2 class="section-title">Get a Free<br>Quote Today</h2>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Patricia">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Wilson">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="(555) 000-0000">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Emergency Repair</option>
+            <option>Drain Cleaning</option>
+            <option>Water Heater</option>
+            <option>Leak Detection</option>
+            <option>Remodeling / Installation</option>
+            <option>Water Filtration</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Briefly describe the problem</label>
+          <textarea rows="3" placeholder="E.g. Kitchen sink draining slowly, possible blockage..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+        <div class="form-urgent">
+          <input type="checkbox" id="urgent">
+          <label for="urgent">🚨 This is an emergency — call me ASAP</label>
+        </div>
+        <button type="submit" class="submit-btn">Send Request →</button>
+      </form>
+      <div id="book-confirm">
+        ✔ Request received! We'll call you within 15 minutes to confirm your appointment.
+      </div>
+    </div>
+    <div class="contact-info">
+      <p class="section-kicker">Reach Us</p>
+      <h2 class="section-title">Always<br>Reachable</h2>
+      <div class="info-block">
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Phone (24/7)</div>
+            <div class="info-value"><a href="tel:+15550198765">(555) 019-8765</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">✉️</div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value"><a href="mailto:hello@flowforceplumbing.com">hello@flowforceplumbing.com</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Main Office</div>
+            <div class="info-value">482 Industry Road, Chicago, IL 60607</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Office Hours</div>
+            <div class="info-value">Mon–Fri 7AM–6PM<br><span style="font-size:0.8rem;color:var(--pipe);">Emergency: 24/7</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="service-areas">
+        <div class="sa-title">Service Areas</div>
+        <div class="sa-tags">
+          <span class="sa-tag">Chicago</span>
+          <span class="sa-tag">Oak Park</span>
+          <span class="sa-tag">Evanston</span>
+          <span class="sa-tag">Naperville</span>
+          <span class="sa-tag">Schaumburg</span>
+          <span class="sa-tag">Aurora</span>
+          <span class="sa-tag">Joliet</span>
+          <span class="sa-tag">Waukegan</span>
+          <span class="sa-tag">Cicero</span>
+          <span class="sa-tag">Berwyn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Flow<span>Force</span></div>
+      <p class="footer-about">Chicago's trusted plumbing experts since 2001. Licensed, insured, and committed to fixing your problem right the first time.</p>
+      <div class="footer-cert">
+        <span class="cert-badge">IL Licensed</span>
+        <span class="cert-badge">Fully Insured</span>
+        <span class="cert-badge">BBB A+</span>
+        <span class="cert-badge">EPA Certified</span>
+      </div>
+    </div>
+    <div>
+      <p class="footer-heading">Navigate</p>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Get a Quote</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Services</p>
+      <ul class="footer-links">
+        <li><a href="#services">Emergency Repairs</a></li>
+        <li><a href="#services">Drain Cleaning</a></li>
+        <li><a href="#services">Water Heaters</a></li>
+        <li><a href="#services">Leak Detection</a></li>
+        <li><a href="#services">Remodeling</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Contact</p>
+      <ul class="footer-links">
+        <li><a href="tel:+15550198765">(555) 019-8765</a></li>
+        <li><a href="mailto:hello@flowforceplumbing.com">hello@flowforceplumbing.com</a></li>
+        <li><a href="#">482 Industry Rd, Chicago</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Google Reviews</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 FlowForce Plumbing LLC. All rights reserved. IL License #PL-045820</p>
+    <p>Serving Chicago & Surrounding Areas</p>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('book-confirm').style.display = 'block';
+  e.target.style.opacity = '0.5';
+  e.target.style.pointerEvents = 'none';
+  document.getElementById('book-confirm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
